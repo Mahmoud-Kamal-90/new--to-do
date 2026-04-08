@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>snapweb - Tasks & Schedule</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class='bx bxs-check-shield'></i> snapweb
+            </div>
+            <h1>Task Management Dashboard</h1>
+        </header>
+
+        <main>
+            <section class="top-section">
+                <!-- Form Section -->
+                <div class="glass-card form-container">
+                    <h2><i class='bx bx-briefcase'></i> New Task Details</h2>
+                    <form id="task-form">
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label for="companyName">Company Name</label>
+                                <input type="text" id="companyName" required placeholder="e.g. Acme Corp">
+                            </div>
+                            <div class="input-group">
+                                <label for="contactPerson">Contact Person</label>
+                                <input type="text" id="contactPerson" required placeholder="e.g. John Doe">
+                            </div>
+                            <div class="input-group">
+                                <label for="phoneNumber">Phone Number</label>
+                                <input type="tel" id="phoneNumber" required placeholder="e.g. +1 234 567 890">
+                            </div>
+                            <div class="input-group">
+                                <label for="companyLink">Company Link</label>
+                                <input type="url" id="companyLink" placeholder="https://example.com">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="notes">Notes or Requirements</label>
+                            <textarea id="notes" rows="3" placeholder="Specific task requirements..."></textarea>
+                        </div>
+                        <button type="submit" class="btn primary-btn"><i class='bx bx-plus-circle'></i> Add Task</button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Calendar + Events -->
+                <div class="right-column" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <!-- Real Calendar Grid Section -->
+                    <div class="glass-card calendar-container">
+                        <div class="calendar-header-nav">
+                            <h2><i class='bx bx-calendar'></i> Calendar</h2>
+                            <div class="calendar-controls">
+                                <button id="prev-month" class="icon-btn"><i class='bx bx-chevron-left'></i></button>
+                                <span id="current-month-year">April 2026</span>
+                                <button id="next-month" class="icon-btn"><i class='bx bx-chevron-right'></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="calendar-grid">
+                            <div class="weekdays">
+                                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                            </div>
+                            <div class="days" id="calendar-days">
+                                <!-- populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Note editor for selected day -->
+                        <div class="selected-day-editor" id="selected-day-editor" style="display: none;">
+                            <h3 id="selected-date-display">Date</h3>
+                            <textarea id="day-notes-input" rows="3" placeholder="Add notes for this day..."></textarea>
+                            <button id="save-day-note-btn" class="btn secondary-btn"><i class='bx bx-save'></i> Save Note</button>
+                        </div>
+                    </div>
+
+                    <!-- Saved Notes List -->
+                    <div class="glass-card list-container">
+                        <h2><i class='bx bx-notepad'></i> Calendar Notes</h2>
+                        <div id="calendar-events-list" class="events-list">
+                            <!-- populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tasks-section">
+                <div class="section-header">
+                    <h2><i class='bx bx-list-ul'></i> Current Tasks</h2>
+                    <div class="status-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="working">Working</button>
+                        <button class="filter-btn" data-filter="finished">Finished</button>
+                    </div>
+                </div>
+                <div class="tasks-grid" id="tasks-grid"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="glass-card modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class='bx bx-edit-alt'></i> Edit Task</h2>
+            <form id="edit-task-form">
+                <input type="hidden" id="edit-taskId">
+                <div class="input-group">
+                    <label>Company Name</label>
+                    <input type="text" id="edit-companyName" required>
+                </div>
+                <div class="input-group">
+                    <label>Contact Person</label>
+                    <input type="text" id="edit-contactPerson" required>
+                </div>
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="edit-phoneNumber" required>
+                </div>
+                <div class="input-group">
+                    <label>Company Link</label>
+                    <input type="url" id="edit-companyLink">
+                </div>
+                <button type="submit" class="btn save-btn">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
